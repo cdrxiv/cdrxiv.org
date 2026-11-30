@@ -12,11 +12,7 @@ import PaneledPage from '../../../components/layouts/paneled-page'
 import MetadataView from './preprint-metadata'
 import Outline from './preprint-outline'
 import DOIDisplay from './doi-display'
-import {
-  getAdditionalField,
-  getDataRecordId,
-  getDataRecordUrl,
-} from '../../../utils/data'
+import { getAdditionalField, getDataRecordId } from '../../../utils/data'
 import { fetchPublicRecord } from '../../../utils/zenodo-public'
 
 import type { Preprint, SupplementaryFile } from '../../../types/preprint'
@@ -42,8 +38,7 @@ const fetchDepositionWithFallback = async (
       // Fall through to authenticated fetch
     }
   }
-  // Skip Slack alerts when a failed fetch can fall back to the public Zenodo record link
-  return fetchDataDeposition(dataUrl, { alert: !getDataRecordUrl(dataUrl) })
+  return fetchDataDeposition(dataUrl)
 }
 
 pdfjs.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs'
